@@ -2,7 +2,7 @@ export class PaymentStream {
   private interval: NodeJS.Timeout | null = null;
   private readonly TICK_INTERVAL = 10; // seconds
 
-  start(videoId: string, walletAddress: string, onStop?: (reason: string) => void) {
+  start(tweetId: string, walletAddress: string, onStop?: (reason: string) => void) {
     if (this.interval) return;
 
     this.interval = setInterval(async () => {
@@ -10,7 +10,7 @@ export class PaymentStream {
         const result = await fetch('/api/stream/tick', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ videoId, walletAddress, seconds: this.TICK_INTERVAL })
+          body: JSON.stringify({ tweetId, walletAddress, seconds: this.TICK_INTERVAL })
         });
         
         if (!result.ok) {
@@ -25,7 +25,7 @@ export class PaymentStream {
           onStop?.('Insufficient balance');
         }
       } catch (err) {
-        console.error("Tick error", err);
+        console.error("Tick error", err instanceof Error ? err.message : String(err));
         // Fault tolerant: retry next tick rather than immediate fail on network drop
       }
     }, this.TICK_INTERVAL * 1000);

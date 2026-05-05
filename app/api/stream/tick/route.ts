@@ -2,14 +2,14 @@ import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {
   try {
-    const { videoId, walletAddress, seconds } = await request.json();
+    const { tweetId, walletAddress, seconds } = await request.json();
 
     // Here we'd hook into Aptos SDK to debit the wallet using our payment_stream.move 
     // and credit the creator on-chain via Shelby Protocol nodes.
 
     // Calculate simulated mock debit
-    const pricePerMin = 0.005; // Mock fetching from DB
-    const debitAmount = (pricePerMin / 60) * seconds;
+    const pricePerTip = 0.05; // Mock fetching from DB
+    const debitAmount = pricePerTip;
 
     return NextResponse.json({
       success: true,

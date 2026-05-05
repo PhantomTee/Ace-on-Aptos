@@ -7,6 +7,7 @@ import { Wallet } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { SignMessageFlow } from "@/components/auth/sign-message-flow";
 
 export default function WalletPage() {
   const [loading, setLoading] = useState(false);
@@ -56,8 +57,13 @@ export default function WalletPage() {
               <Wallet className="mr-3 h-6 w-6" />
               {loading ? "Generating..." : "Generate Aptos Wallet"}
             </Button>
+            
+            <div className="border-t-2 border-dashed border-gray-300 pt-6 mt-2">
+              <SignMessageFlow />
+            </div>
+
             <p className="text-xs font-mono font-bold text-center border-t-2 border-dashed border-gray-300 pt-6">
-              Creates a secure Ed25519 keypair for 600ms micro-steaming.
+              Creates a secure Ed25519 keypair for 600ms micro-tips.
             </p>
           </div>
         </div>

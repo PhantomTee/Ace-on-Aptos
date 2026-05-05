@@ -12,23 +12,41 @@ export default function GlobalNav() {
           </span>
         </Link>
       </div>
-      <div className="flex-grow flex items-center px-4 md:px-8 gap-4 md:gap-8 justify-between bg-white">
+      <div className="flex-grow flex xl:items-center px-4 md:px-8 gap-4 md:gap-8 justify-between bg-white overflow-x-auto">
         <nav className="flex items-center space-x-6 md:space-x-8">
           <Link
             href="/explore"
-            className="text-sm md:text-base font-black uppercase tracking-widest hover:text-[#FF5F15] transition-colors"
+            className="text-sm md:text-base font-black uppercase tracking-widest hover:text-[#FF5F15] transition-colors whitespace-nowrap"
           >
             Explore
           </Link>
           <Link
+            href="/notifications"
+            className="text-sm md:text-base font-black uppercase tracking-widest hover:text-[#FF5F15] transition-colors whitespace-nowrap"
+          >
+            Notifications
+          </Link>
+          <Link
+            href="/profile"
+            className="text-sm md:text-base font-black uppercase tracking-widest hover:text-[#FF5F15] transition-colors whitespace-nowrap"
+          >
+            Profile
+          </Link>
+          <Link
             href="/creator"
-            className="text-sm md:text-base font-black uppercase tracking-widest hover:text-[#FF5F15] transition-colors"
+            className="text-sm md:text-base font-black uppercase tracking-widest hover:text-[#FF5F15] transition-colors whitespace-nowrap"
           >
             Creator
           </Link>
+          <Link
+            href="/verify"
+            className="text-sm md:text-base font-black uppercase tracking-widest text-[#FF5F15] flex gap-1 items-center hover:text-black transition-colors whitespace-nowrap"
+          >
+            Verify <span className="bg-[#FF5F15] text-white text-[10px] px-1 pb-0.5 pt-1 ml-1 rounded-sm leading-none inline-block">NEW</span>
+          </Link>
         </nav>
       </div>
-      <div className="border-l-4 border-black bg-black text-white px-4 md:px-8 flex items-center">
+      <div className="border-l-4 border-black bg-black text-white px-4 md:px-8 flex items-center shrink-0">
         <Link href="/wallet" className="flex items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
           <div className="text-right hidden md:block">
             <p className="text-[10px] font-bold uppercase tracking-widest opacity-70">Connect</p>

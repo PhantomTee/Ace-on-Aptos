@@ -6,19 +6,20 @@ import { PaymentStream } from '@/lib/payment-stream';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { AlertCircle, Wallet } from 'lucide-react';
+import { AlertCircle, Wallet, BadgeCheck } from 'lucide-react';
 
-interface WatchClientProps {
-  video: {
+interface TweetClientProps {
+  tweet: {
     id: string;
     title: string;
-    creator: string;
-    pricePerMin: number;
+    author: string;
+    pricePerTip: number;
     shelbyUrl: string;
+    isVerified?: boolean;
   };
 }
 
-export default function WatchClient({ video }: WatchClientProps) {
+export default function TweetClient({ tweet }: TweetClientProps) {
   const { address, balance, isAuthenticated } = useWalletStore();
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<PaymentStream | null>(null);
@@ -41,12 +42,12 @@ export default function WatchClient({ video }: WatchClientProps) {
     const handlePlay = () => {
       setIsPlaying(true);
       if (streamRef.current && address) {
-        streamRef.current.start(video.id, address, (reason) => {
+        streamRef.current.start(tweet.id, address, (reason) => {
           videoRef.current?.pause();
           toast.error(reason || "Stream stopped");
         });
         const localTick = setInterval(() => {
-          setSessionCost(prev => prev + (video.pricePerMin / 60) * 10);
+          setSessionCost(prev => prev + tweet.pricePerTip);
         }, 10000);
         (streamRef.current as any).localTickId = localTick;
       }
@@ -74,7 +75,7 @@ export default function WatchClient({ video }: WatchClientProps) {
         v.removeEventListener('pause', handlePause);
       }
     };
-  }, [video.id, address, video.pricePerMin]);
+  }, [tweet.id, address, tweet.pricePerTip]);
 
   return (
     <div className="flex-grow flex flex-col lg:flex-row items-stretch bg-white border-t-4 border-black min-h-[calc(100vh-80px)]">
@@ -101,7 +102,7 @@ export default function WatchClient({ video }: WatchClientProps) {
           
           <video 
             ref={videoRef}
-            src={video.shelbyUrl} 
+            src={tweet.shelbyUrl} 
             controls 
             className="w-full h-full object-contain relative z-10"
             style={{ pointerEvents: !isAuthenticated ? 'none' : 'auto', opacity: !isAuthenticated ? 0.3 : 1 }}
@@ -124,12 +125,15 @@ export default function WatchClient({ video }: WatchClientProps) {
 
         <div className="mt-8 flex flex-col lg:flex-row justify-between items-start gap-6">
           <div>
-            <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-none italic">{video.title}</h1>
-            <p className="text-sm md:text-lg font-bold mt-3 text-gray-600 font-mono tracking-widest uppercase border-l-4 border-black pl-4">Creator // {video.creator}</p>
+            <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-none italic">{tweet.title}</h1>
+            <p className="text-sm md:text-lg font-bold mt-3 text-gray-600 font-mono tracking-widest uppercase border-l-4 border-black pl-4 flex items-center gap-1">
+              Creator // {tweet.author}
+              {tweet.isVerified && <BadgeCheck className="text-[#FF5F15] w-5 h-5 flex-shrink-0" />}
+            </p>
           </div>
           <div className="text-right border-4 border-black p-4 bg-white whitespace-nowrap">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#FF5F15]">Viewing Cost</p>
-            <p className="text-2xl md:text-4xl font-mono font-black">{video.pricePerMin} <span className="text-base">APT/min</span></p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[#FF5F15]">Tip Cost</p>
+            <p className="text-2xl md:text-4xl font-mono font-black">{tweet.pricePerTip} <span className="text-base">APT</span></p>
           </div>
         </div>
       </div>
@@ -165,7 +169,10 @@ export default function WatchClient({ video }: WatchClientProps) {
 
           <div className="border-4 border-black p-4">
             <h4 className="text-[10px] font-bold uppercase tracking-widest mb-2">Creator Profile</h4>
-            <p className="font-black uppercase truncate">{video.creator}</p>
+            <p className="font-black uppercase truncate flex items-center gap-1">
+              {tweet.author}
+              {tweet.isVerified && <BadgeCheck className="text-[#FF5F15] w-4 h-4 flex-shrink-0" />}
+            </p>
             <div className="mt-4 flex gap-2">
               <div className="flex-grow border-2 border-black py-2 text-center text-xs font-black uppercase hover:bg-black hover:text-white cursor-pointer transition-colors">Follow</div>
               <div className="flex-grow border-2 border-black py-2 text-center text-xs font-black uppercase bg-[#FF5F15] text-white cursor-pointer italic hover:bg-black transition-colors border-[#FF5F15] hover:border-black">Tip</div>

@@ -18,7 +18,7 @@ export function UploadForm() {
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!file) {
-      toast.error("Please select a video file.");
+      toast.error("Please select a media file.");
       return;
     }
     
@@ -34,25 +34,25 @@ export function UploadForm() {
   return (
     <form onSubmit={handleUpload} className="space-y-6">
       <div className="space-y-3">
-        <label className="text-xs font-black uppercase tracking-widest text-black font-mono">Video File</label>
+        <label className="text-xs font-black uppercase tracking-widest text-black font-mono">Media File</label>
         <div className="border-4 border-black border-dashed p-8 bg-[#f0f0f0] hover:bg-[#FF5F15]/10 hover:border-[#FF5F15] transition-colors text-center cursor-pointer relative group">
           <input 
             type="file" 
-            accept="video/*" 
+            accept="video/*,image/*" 
             onChange={handleFileChange}
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
           />
           <div className="flex flex-col items-center justify-center space-y-4 pointer-events-none">
             <Upload className="h-10 w-10 text-gray-500 group-hover:text-[#FF5F15] transition-colors" />
             <span className="text-sm font-mono font-bold text-black uppercase tracking-widest">
-              {file ? file.name : "Select or drag video"}
+              {file ? file.name : "Select or drag media"}
             </span>
           </div>
         </div>
       </div>
       
       <div className="space-y-3">
-        <label className="text-xs font-black uppercase tracking-widest text-black font-mono">Price (APT/Min)</label>
+        <label className="text-xs font-black uppercase tracking-widest text-black font-mono">Price per tip (APT)</label>
         <input 
           type="number" 
           step="0.0001"

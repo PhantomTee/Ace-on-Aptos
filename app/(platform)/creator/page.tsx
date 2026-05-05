@@ -10,7 +10,7 @@ export default function CreatorPage() {
           <div className="border-4 border-black bg-white p-8 md:p-12 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div>
               <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter italic">Creator Studio</h1>
-              <p className="text-sm font-mono font-bold text-gray-500 uppercase tracking-widest mt-4 border-l-4 border-[#FF5F15] pl-4">Manage videos & set on-chain pricing</p>
+              <p className="text-sm font-mono font-bold text-gray-500 uppercase tracking-widest mt-4 border-l-4 border-[#FF5F15] pl-4">Manage tweets & set on-chain pricing</p>
             </div>
             <div className="text-right border-4 border-black p-6 bg-black text-white w-full md:w-auto">
               <p className="text-[10px] font-bold uppercase tracking-widest opacity-70">Total Earnings</p>
@@ -22,7 +22,7 @@ export default function CreatorPage() {
             <div className="border-4 border-black bg-white p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
                <h2 className="text-3xl font-black uppercase tracking-tight italic border-b-4 border-black pb-4 mb-6">Upload to Shelby</h2>
                <p className="text-sm font-mono font-bold text-gray-600 leading-relaxed mb-8">
-                 Upload your video directly to the Shelby Protocol&apos;s decentralized hot-storage. You will receive a unique Content Identifier (CID). 
+                 Upload your media directly to the Shelby Protocol&apos;s decentralized hot-storage. You will receive a unique Content Identifier (CID). 
                </p>
                <UploadForm />
             </div>
@@ -40,9 +40,9 @@ export default function CreatorPage() {
                </div>
                
                <div className="border-4 border-black bg-[#f0f0f0] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hidden md:block">
-                 <h2 className="text-xl font-black uppercase tracking-tight italic border-b-4 border-black pb-4 mb-6">Your Videos</h2>
+                 <h2 className="text-xl font-black uppercase tracking-tight italic border-b-4 border-black pb-4 mb-6">Your Tweets</h2>
                  <div className="flex items-center justify-center py-12 border-4 border-dashed border-black bg-white">
-                   <p className="font-mono font-bold text-gray-500 uppercase text-center text-xs tracking-widest">No active videos.<br/><span className="text-black">Upload to start earning.</span></p>
+                   <p className="font-mono font-bold text-gray-500 uppercase text-center text-xs tracking-widest">No active tweets.<br/><span className="text-black">Post to start earning.</span></p>
                  </div>
                </div>
             </div>

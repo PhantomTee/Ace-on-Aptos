@@ -3,44 +3,75 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id            String         @id @default(cuid())
-  email         String         @unique
-  aptosAddress  String         @unique
-  encryptedKey  String
-  role          String         @default("VIEWER") // "VIEWER" or "CREATOR"
-  createdAt     DateTime       @default(now())
-  videos        Video[]
-  watchSessions WatchSession[]
+  id                      String    @id @default(cuid())
+  email                   String    @unique
+  aptosAddress            String    @unique
+  encryptedKey            String?
+  username                String    @unique
+  displayName             String?
+  avatarUrl               String?
+  isVerified              Boolean   @default(false)
+  verificationRequestedAt DateTime?
+  createdAt               DateTime  @default(now())
+
+  tweets        Tweet[]
+  likes         Like[]
+  notifications Notification[]
+  
+  followers     Follow[]  @relation("following")
+  following     Follow[]  @relation("follower")
 }
 
-model Video {
-  id           String   @id @default(cuid())
-  title        String
-  description  String?
-  thumbnailUrl String?
-  shelbyCid    String   @unique
-  shelbyUrl    String
-  pricePerMin  Float
-  onChainId    Int
-  creatorId    String
-  creator      User     @relation(fields: [creatorId], references: [id])
-  totalViews   Int      @default(0)
-  totalEarned  Float    @default(0)
-  createdAt    DateTime @default(now())
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String   // e.g., "LIKE", "FOLLOW", "TIP", "VERIFICATION_STATUS"
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
 }
 
-model WatchSession {
-  id             String    @id @default(cuid())
-  viewerId       String
-  videoId        String
-  startedAt      DateTime  @default(now())
-  endedAt        DateTime?
-  secondsWatched Int       @default(0)
-  totalDebited   Float     @default(0)
-  viewer         User      @relation(fields: [viewerId], references: [id])
+
+model Tweet {
+  id            String   @id @default(cuid())
+  content       String
+  shelbyCid     String?
+  shelbyUrl     String?
+  onChainId     Int?
+  pricePerTip   Float?   @default(0.01)
+  
+  authorId      String
+  author        User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+  
+  likes         Like[]
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  userId    String
+  tweetId   String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tweet     Tweet    @relation(fields: [tweetId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tweetId])
+}
+
+model Follow {
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followingId])
 }
