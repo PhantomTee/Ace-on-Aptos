@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  aptosAddress  String         @unique
+  encryptedKey  String
+  role          String         @default("VIEWER") // "VIEWER" or "CREATOR"
+  createdAt     DateTime       @default(now())
+  videos        Video[]
+  watchSessions WatchSession[]
+}
+
+model Video {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  thumbnailUrl String?
+  shelbyCid    String   @unique
+  shelbyUrl    String
+  pricePerMin  Float
+  onChainId    Int
+  creatorId    String
+  creator      User     @relation(fields: [creatorId], references: [id])
+  totalViews   Int      @default(0)
+  totalEarned  Float    @default(0)
+  createdAt    DateTime @default(now())
+}
+
+model WatchSession {
+  id             String    @id @default(cuid())
+  viewerId       String
+  videoId        String
+  startedAt      DateTime  @default(now())
+  endedAt        DateTime?
+  secondsWatched Int       @default(0)
+  totalDebited   Float     @default(0)
+  viewer         User      @relation(fields: [viewerId], references: [id])
+}
